@@ -275,7 +275,7 @@ button{cursor:pointer}
       if(a.date>=c.lastAny){c.lastAny=a.date;c.name=a.client;c.svc=a.service;}
       if(a.phone&&a.date>=(c.phoneDate||'')){c.phone=a.phone;c.phoneDate=a.date;}
       if(a.status==='noshow')c.noshow++;
-      else if(a.date<=today){c.visits++;if(a.date>c.last)c.last=a.date;}
+      else if(a.status==='done'||a.date<today){c.visits++;if(a.date>c.last)c.last=a.date;}
     });
     return idx;
   }
