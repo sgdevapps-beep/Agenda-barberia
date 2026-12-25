@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#1d4f91"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Agenda"><title>Agenda de barbería</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet"><style id="css">
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#1d4f91"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Agenda"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><title>Agenda de barbería</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet"><style id="css">
 /* Layout: una hoja de cuaderno. Cabecera fija con el día y el total; debajo, una línea por media hora. Tocar una línea vacía = apuntar ahí mismo. */
 :root{
   --bg:#f3f5f7; --paper:#ffffff; --ink:#16202a; --muted:#5f6b78; --faint:#9aa5b1; --line:#e2e6eb;
@@ -183,9 +183,14 @@ button{cursor:pointer}
 @media (max-width:380px){.hrow{grid-template-columns:1fr}.srow{grid-template-columns:1fr 80px 64px 32px}}
 </style></head><body><div id="root"></div><script type="application/json" id="state">{}</script><script id="code">
 (function(){
-  var HEAD='<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#1d4f91"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Agenda"><title>Agenda de barbería</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">';
+  var HEAD='<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#1d4f91"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Agenda"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><title>Agenda de barbería</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">';
   var LOCAL_KEY='agenda-barberia-v1', UI_KEY='agenda-barberia-ui';
   var DONATE_URL='https://ko-fi.com/sgdevapps'; // <-- pon aquí tu enlace de pago
+  // Si la agenda se abre desde la app de Google Play, no se muestra la donación (Google no la permite en apps).
+  try{
+    if(/^android-app:\/\//.test(document.referrer))localStorage.setItem('agenda-play','1');
+    if(localStorage.getItem('agenda-play')==='1')DONATE_URL='';
+  }catch(e){}
   var root=document.getElementById('root');
   var cssText=document.getElementById('css').textContent;
   var codeText=document.getElementById('code').textContent;
@@ -949,5 +954,8 @@ button{cursor:pointer}
     if(v!==ui.view){ui.view=v;ui.edit=null;ui.sheet=null;if(v!=='settings')ui.draft=null;render();}
   });
   render();
+  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+    window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
+  }
 })();
 </script></body></html>
